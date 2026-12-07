@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>에디터E 영상 스튜디오</title>
+<meta name="description" content="기획부터 납품까지, 1인 영상 제작 스튜디오 에디터E.">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="에디터E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;600;700&display=swap">
 <style>
@@ -45,6 +54,10 @@ h1,h2,h3,p{margin:0}
 .wm{font-weight:700;font-size:15px!important;letter-spacing:-.3px!important;opacity:1!important}
 .wm b{color:#2997ff;font-weight:700}
 .glinks{display:flex;gap:34px}
+.gact{display:flex;align-items:center;gap:16px}
+.inst{background:#1d1d1f;color:#fff;border:0;border-radius:8px;padding:6px 12px;font:400 12px/1 var(--font);letter-spacing:-.12px;cursor:pointer;transition:transform .12s}
+.inst:active{transform:scale(.95)}
+.inst[hidden]{display:none}
 .snav{position:sticky;top:0;z-index:20;height:52px;background:color-mix(in srgb,var(--parch) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
 .snav .in{max-width:1024px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:16px}
 .snav h2{font-size:21px;font-weight:600;letter-spacing:.231px}
@@ -155,7 +168,7 @@ footer .legal{color:var(--ink48);padding-top:16px;display:flex;justify-content:s
 <div class="gnav"><div class="in">
   <a class="wm" href="#top">Editor<b>E</b></a>
   <div class="glinks"><a href="#work">작업</a><a href="#services">서비스</a><a href="#process">진행 방식</a><a href="#about">소개</a><a href="#contact">문의</a></div>
-  <a href="#contact">견적 문의</a>
+  <span class="gact"><button class="inst" id="install" type="button" hidden>앱 설치</button><a href="#contact">견적 문의</a></span>
 </div></div>
 
 <div class="snav"><div class="in">
@@ -295,6 +308,11 @@ function bind(){
 chipsEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;try{localStorage.setItem('ee-cat',cur)}catch(e){}render()});
 render();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+let deferred=null;const inst=document.getElementById('install');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;inst.hidden=false});
+inst.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;inst.hidden=true});
+addEventListener('appinstalled',()=>{inst.hidden=true});
 document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('copied');try{await navigator.clipboard.writeText('wnsduq007010@gmail.com');m.textContent='복사했습니다.'}catch(e){m.textContent='복사가 막혀 있습니다. 위 주소를 직접 선택해 주세요.'}});
 }
 </script>

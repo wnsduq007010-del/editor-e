@@ -1,0 +1,23 @@
+{
+  "name": "에디터E 영상 스튜디오",
+  "short_name": "에디터E",
+  "description": "기획부터 납품까지, 1인 영상 제작 스튜디오 에디터E의 작업과 문의.",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["business", "photo", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "작업 보기", "url": "./#work", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "제작 문의", "url": "./#contact", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
