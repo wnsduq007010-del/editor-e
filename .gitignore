@@ -1,0 +1,8 @@
+# 기본판만 공개: 아래 화이트리스트 외에는 올리지 않는다
+*
+!.gitignore
+!.nojekyll
+!index.html
+!assets/
+!assets/**
+assets/works/lnf-*
